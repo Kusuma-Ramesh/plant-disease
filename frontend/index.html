@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>LeafScan | Crop Intelligence</title>
+<link rel="stylesheet" href="style.css?v=3"></head><body>
+<header><b class="logo">Leaf<i>Scan</i></b><nav><a href="#scan">Diagnose</a><a href="#field">Field scan</a><a href="#risk">Outbreak risk</a><a href="#history">Analytics</a><a href="#model">Model</a></nav><span id="health" class="pill">Connecting…</span></header>
+<main><div id="alert" class="card bad" hidden></div>
+<section id="scan"><div class="hero"><h1>Crop disease intelligence</h1><p>Explainable diagnosis for pepper, potato and tomato leaves.</p></div>
+<div class="grid"><div class="card"><label class="drop" id="drop">Drop a leaf photo, or browse<input type="file" id="file" accept="image/jpeg,image/png"></label>
+<button id="cam">Use camera</button><video id="video" autoplay playsinline hidden></video><button id="shot" hidden>Capture</button><h3>Sample leaves</h3><div id="samples"></div></div>
+<div class="card"><p id="status" role="status">Choose a photo or a sample to start.</p><div id="result" hidden>
+<div class="compare"><img id="orig" alt="Leaf"><img id="heat" alt="Model attention heatmap"></div>
+<label>Slide to reveal model attention<input type="range" id="mix" value="50"></label>
+<div class="row"><div id="gauge" class="ring"><b></b></div><div><h2 id="label"></h2><span id="sev" class="pill"></span> <small id="meta"></small></div></div><p id="warn"></p><div id="top"></div>
+<dl><dt>Symptoms<dd id="symptoms"></dd><dt>Treatment<dd id="treatment"></dd><dt>Prevention<dd id="prevention"></dd></dl>
+<button id="speak">Read aloud</button> <button id="print">Save PDF report</button></div></div></div></section>
+<section id="field" hidden><h1>Field scan</h1><p>Select photos of many plants to get one health score for the plot (up to 50).</p>
+<label class="drop card">Choose multiple leaf photos<input type="file" id="batch" multiple accept="image/jpeg,image/png"></label><p id="progress" role="status"></p>
+<div id="fieldout" class="grid" hidden><div class="card center"><div id="score" class="ring big"><b></b></div><h3>Healthy share</h3></div><div class="card"><h3>Disease breakdown</h3><div id="bars"></div></div></div>
+<div class="card scroll" id="fieldtable" hidden><table><tbody id="batchrows"></tbody></table></div></section>
+<section id="risk" hidden><h1>Outbreak risk forecast</h1><p>Flags cool or warm humid days that favour blight. A rule of thumb, not a validated disease model. Uses your location.</p>
+<button id="locate">Check my area</button><p id="riskmsg" role="status"></p><div id="days" class="kpis"></div></section>
+<section id="history" hidden><h1>Analytics</h1><div id="stats" class="kpis"></div><div class="card"><h3>Detections by class</h3><div id="dist"></div></div>
+<p><a class="btn" href="/api/export">Export CSV</a> <button id="clear">Clear history</button></p><div class="card scroll"><table><tbody id="rows"></tbody></table></div></section>
+<section id="model" hidden><h1>Model performance</h1><div class="card scroll"><pre id="report"></pre></div><img id="matrix" class="card" alt="Confusion matrix"></section>
+</main><script src="app.js?v=3"></script></body></html>
