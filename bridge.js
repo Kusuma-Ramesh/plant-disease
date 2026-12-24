@@ -35,5 +35,6 @@
     a.href = URL.createObjectURL(await (await fetch("/api/export")).blob());
     a.download = "scans.csv"; a.click();
   });
+  addEventListener("hashchange", () => document.querySelector("main").scrollTo(0, 0));
   send("streamlit:componentReady", { apiVersion: 1 });
 })();

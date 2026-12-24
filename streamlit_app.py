@@ -26,6 +26,13 @@ def build():
         text = (ROOT / "frontend" / name).read_text(encoding="utf-8")
         text = text.replace("/library/", "library/").replace('"/samples/"', '"samples/"')
         text = text.replace('<script src="app.js', '<script src="bridge.js"></script><script src="app.js')
+        if name == "style.css":
+            # Streamlit's component frame cannot scroll, so the content area scrolls itself.
+            text += ("html,body{height:100%;overflow:hidden}body{display:flex;min-height:0;height:100vh}"
+                     "main{min-height:0;height:100%;overflow-y:auto;max-width:none!important;"
+                     "padding-inline:max(1.25rem,calc((100% - 80rem)/2))!important}"
+                     "@media(max-width:767px){body{flex-direction:column}main{flex:1;height:auto}"
+                     "aside{padding:.75rem}nav{margin:.5rem 0}aside small{display:none}}")
         (out / name).write_text(text, encoding="utf-8")
     return str(out)
 
