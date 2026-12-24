@@ -1,0 +1,35 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+[hidden]{display:none!important}
+body{@apply min-h-screen text-slate-200 font-sans antialiased md:flex;background:radial-gradient(800px 500px at 80% -5%,#10b98140,transparent),radial-gradient(700px 500px at 20% 100%,#06b6d430,transparent),#050b12 fixed}
+aside{@apply flex flex-col p-5 border-r border-white/10 bg-white/[.03] backdrop-blur-xl md:sticky md:top-0 md:h-screen md:w-64 md:shrink-0}
+.logo{@apply text-2xl font-black text-white}.logo i{@apply not-italic bg-gradient-to-r from-emerald-300 to-cyan-300 bg-clip-text text-transparent}
+aside small{@apply text-slate-500 uppercase tracking-widest text-[10px]}
+nav{@apply flex flex-wrap md:flex-col gap-1 my-6 md:flex-1}nav a{@apply px-4 py-2.5 rounded-xl text-slate-400 transition hover:bg-white/5 hover:text-white}
+nav a.on{@apply bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-semibold shadow-lg shadow-emerald-500/30}
+main{@apply flex-1 min-w-0 max-w-7xl mx-auto p-5 md:p-10}
+h1{@apply text-4xl font-black tracking-tight text-white mb-2}h2{@apply text-2xl font-bold text-white}h3{@apply font-semibold text-white my-3}p,small{@apply text-slate-400}
+section:not([hidden]){animation:up .5s ease-out}
+.hero{@apply relative overflow-hidden flex items-center gap-5 rounded-3xl border border-emerald-400/20 p-8 md:p-12 bg-gradient-to-br from-emerald-500/20 via-slate-900/60 to-cyan-500/10}
+.hero>div{@apply flex-1}.hero h1{@apply text-5xl md:text-6xl bg-gradient-to-r from-white via-emerald-200 to-cyan-300 bg-clip-text text-transparent pb-2}
+.hero img{@apply hidden lg:block w-48 h-64 object-cover rounded-2xl ring-1 ring-emerald-300/40 shadow-2xl shadow-emerald-500/30;animation:float 6s ease-in-out infinite}.hero img+img{animation-delay:-3s}
+.card{@apply rounded-3xl border border-white/10 bg-white/[.04] backdrop-blur-xl p-6 shadow-2xl shadow-black/40 transition hover:border-emerald-400/30}
+.cols{@apply grid gap-5 my-5 items-start;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.kpis{@apply grid grid-cols-2 lg:grid-cols-4 gap-4 my-5 text-slate-400 text-sm}.kpis b{@apply block mt-1 text-3xl font-black text-emerald-300}
+button,.btn{@apply inline-block px-5 py-2.5 my-1 rounded-xl border border-white/15 bg-white/5 text-slate-100 transition hover:-translate-y-0.5 hover:border-emerald-300 cursor-pointer}
+.primary{@apply bg-gradient-to-r from-emerald-400 to-cyan-400 text-slate-950 font-bold border-0 shadow-lg shadow-emerald-500/40}
+.drop{@apply block text-center py-12 px-4 mb-3 rounded-2xl border-2 border-dashed border-emerald-400/40 bg-emerald-400/5 cursor-pointer transition hover:bg-emerald-400/10}.drop input{@apply absolute opacity-0 w-px}.drop:focus-within{@apply ring-2 ring-emerald-300}
+video,#matrix{@apply w-full rounded-2xl}#samples{@apply grid grid-cols-3 gap-3}#samples button{@apply p-0 overflow-hidden}#samples img{@apply block w-full}
+.compare{@apply relative max-w-md mx-auto}.compare img{@apply block w-full aspect-square rounded-2xl}#heat{@apply absolute inset-0;clip-path:inset(0 50% 0 0)}
+.busy .drop{@apply relative overflow-hidden}.busy .drop::after{content:"";@apply absolute inset-x-0 h-1 bg-emerald-300 shadow-[0_0_24px_6px_#34d399];animation:beam 1.2s ease-in-out infinite alternate}
+input[type=range],progress{@apply w-full accent-emerald-400}progress{@apply h-2}.row{@apply flex items-center gap-4 my-4}
+.gauge{--p:0;@apply shrink-0 w-24 h-24 rounded-full grid place-items-center text-white font-bold;background:radial-gradient(#0b1620 60%,transparent 62%),conic-gradient(#34d399 calc(var(--p)*1%),#ffffff18 0)}.gauge.big{@apply w-48 h-48 text-4xl mx-auto}.center{@apply text-center}
+.pill{@apply inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30}
+.pill.High,.pill.bad{@apply bg-rose-500/15 text-rose-300 ring-rose-400/30}.pill.Medium{@apply bg-amber-400/15 text-amber-300 ring-amber-400/30}.card.bad{@apply border-rose-400 break-words}#warn{@apply text-amber-300}
+dt{@apply mt-3 font-semibold text-emerald-300}dd{@apply ml-0}ol{@apply list-decimal pl-5 space-y-2}.scroll{@apply overflow-x-auto}table{@apply w-full}td{@apply py-3 px-2 border-b border-white/10}
+#find{@apply w-full max-w-md my-4 px-4 py-3 rounded-xl bg-white/5 border border-white/15 outline-none focus:border-emerald-300}
+#cards{@apply grid gap-4;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}#cards button{@apply flex flex-col gap-2 text-left p-3 rounded-2xl}#cards img{@apply w-full aspect-[4/3] object-cover rounded-xl}
+dialog{@apply w-[min(460px,92vw)] rounded-3xl p-6 bg-slate-900 text-slate-200 border border-white/10}dialog::backdrop{@apply bg-black/70 backdrop-blur}dialog img{@apply w-full rounded-2xl my-3}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes float{50%{transform:translateY(-14px)}}@keyframes beam{from{top:0}to{top:98%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{aside,#alert,.cols>.card:first-child,button,label{display:none!important}body{background:#fff;color:#000}p,h2,h3,dt{color:#000}}
+progress::-webkit-progress-bar{@apply bg-white/10 rounded-full}progress::-webkit-progress-value{@apply bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full}progress{@apply appearance-none rounded-full overflow-hidden}

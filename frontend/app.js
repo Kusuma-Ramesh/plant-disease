@@ -8,7 +8,7 @@ const bar=(name,v,text)=>{const p=el("p",`${name}: ${text}`),b=el("progress");b.
 const count=list=>list.reduce((m,x)=>(m[x]=(m[x]||0)+1,m),{});
 const bars=(box,list)=>$(box).replaceChildren(...Object.entries(count(list)).sort((a,b)=>b[1]-a[1]).map(([k,n])=>bar(nice(k),n/list.length,n)));
 async function scan(file){
- if(!file)return;$("result").hidden=true;$("status").textContent="Analysing…";
+ if(!file)return;$("result").hidden=true;$("status").textContent="Analysing…";document.body.classList.add("busy");
  try{
   last=await predict(file);
   $("orig").src=last.original;$("heat").src=last.heatmap;$("label").textContent=nice(last.label);
@@ -18,7 +18,7 @@ async function scan(file){
   $("top").replaceChildren(...last.top.map(t=>bar(nice(t.label),t.confidence,pct(t.confidence))));
   for(const k of ["symptoms","treatment","prevention"])$(k).textContent=last[k];
   $("result").hidden=false;$("status").textContent="";
- }catch(e){$("status").textContent=e.message}
+ }catch(e){$("status").textContent=e.message}finally{document.body.classList.remove("busy")}
 }
 $("mix").oninput=e=>$("heat").style.clipPath=`inset(0 ${100-e.target.value}% 0 0)`;
 $("speak").onclick=()=>{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(`${nice(last.label)}. ${last.treatment}`))};
