@@ -57,14 +57,26 @@ async function loadHistory(){
 }
 $("clear").onclick=async()=>{if(confirm("Delete all scan history?")){await api("/api/history",{method:"DELETE"});loadHistory()}};
 async function route(){
- const page=["field","risk","history","model"].includes(location.hash.slice(1))?location.hash.slice(1):"scan";
+ const page=["scan","field","library","risk","history","model"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
  document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==page);
  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+page));
  if(page!=="scan")stopCam();
  if(page==="history")loadHistory();
+ if(page==="home"){const {items,stats}=await api("/api/history");
+  $("kpis").replaceChildren(...[["Leaves analysed",stats.total],["Diseases flagged",stats.diseased],["Average confidence",pct(stats.avg)],["Conditions covered",15]].map(([k,v])=>{const d=el("div",k);d.className="card";d.append(el("b",v));return d}));
+  $("recent").replaceChildren(...(items.length?items.slice(0,5).map(r=>{const tr=el("tr");tr.append(el("td",nice(r.label)),el("td",pct(r.confidence)),el("td",r.severity));return tr}):[el("tr","No scans yet.")]))}
  if(page==="model"){const m=await api("/api/metrics");$("report").textContent=m.report||"Add report.txt to models/.";$("matrix").hidden=!m.matrix;if(m.matrix)$("matrix").src=m.matrix}
 }
 onhashchange=route;route();
 api("/api/health").then(h=>{$("health").textContent=h.model_loaded?`Model ready · ${h.classes} classes`:"Model not loaded";$("health").classList.toggle("bad",!h.model_loaded);$("alert").hidden=h.model_loaded;$("alert").textContent="Model not loaded. "+h.error+". Fix this, then restart the server."});
 api("/api/samples").then(list=>$("samples").replaceChildren(...list.map(n=>{const b=el("button"),i=el("img");i.src="/samples/"+n;i.alt=b.title=nice(n.slice(0,-4));b.append(i);
  b.onclick=async()=>scan(new File([await (await fetch(i.src)).blob()],n));return b})));
+
+function openDetail(d){
+ const img=el("img");img.src=`/library/${d.name}.jpg`;img.alt=nice(d.name);
+ $("dbody").replaceChildren(img,el("h2",nice(d.name)),el("p","Severity: "+d.severity),...["symptoms","treatment","prevention"].flatMap(k=>[el("h3",k[0].toUpperCase()+k.slice(1)),el("p",d[k])]));
+ $("detail").showModal()}
+api("/api/library").then(list=>{
+ const cards=list.map(d=>{const b=el("button"),i=el("img"),t=el("span",d.severity);i.src=`/library/${d.name}.jpg`;i.alt="";t.className="pill "+d.severity;b.append(i,el("strong",nice(d.name)),t);b.onclick=()=>openDetail(d);b.dataset.q=nice(d.name).toLowerCase();return b});
+ $("cards").replaceChildren(...cards);
+ $("find").oninput=e=>cards.forEach(c=>c.hidden=!c.dataset.q.includes(e.target.value.toLowerCase()))});

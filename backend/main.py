@@ -110,5 +110,10 @@ def metrics():
 def samples():
     return [f.name for f in sorted((ROOT / "samples").glob("*.jpg"))]
 
+@app.get("/api/library")
+def library():
+    return [{"name": f.stem, **advise(f.stem)} for f in sorted((ROOT / "library").glob("*.jpg"))]
+
+app.mount("/library", StaticFiles(directory=ROOT / "library"))
 app.mount("/samples", StaticFiles(directory=ROOT / "samples"))
 app.mount("/", StaticFiles(directory=ROOT / "frontend", html=True))

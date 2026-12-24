@@ -1,9 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>LeafScan | Crop Intelligence</title>
 <link rel="stylesheet" href="style.css?v=3"></head><body>
-<header><b class="logo">Leaf<i>Scan</i></b><nav><a href="#scan">Diagnose</a><a href="#field">Field scan</a><a href="#risk">Outbreak risk</a><a href="#history">Analytics</a><a href="#model">Model</a></nav><span id="health" class="pill">Connecting…</span></header>
+<aside><b class="logo">Leaf<i>Scan</i></b><small>Crop intelligence platform</small><nav><a href="#home">Overview</a><a href="#scan">Diagnose</a><a href="#field">Field inspection</a><a href="#library">Disease library</a><a href="#risk">Outbreak risk</a><a href="#history">Analytics</a><a href="#model">Model</a></nav><span id="health" class="pill">Connecting…</span></aside>
 <main><div id="alert" class="card bad" hidden></div>
-<section id="scan"><div class="hero"><h1>Crop disease intelligence</h1><p>Explainable diagnosis for pepper, potato and tomato leaves.</p></div>
+<section id="home"><div class="hero"><div><h1>Protect every harvest.</h1><p>Explainable leaf disease diagnosis for tomato, potato and pepper growers.</p><a class="btn primary" href="#scan">Start diagnosis</a> <a class="btn" href="#field">Inspect a field</a></div><img src="/library/Pepper__bell___healthy.jpg" alt=""><img src="/library/Potato___Early_blight.jpg" alt=""></div>
+<div id="kpis" class="kpis"></div><div class="grid"><div class="card"><h3>Recent scans</h3><table><tbody id="recent"></tbody></table></div><div class="card"><h3>How it works</h3><ol><li>Photograph one leaf in good light.</li><li>The model classifies it and highlights where it looked.</li><li>Review the severity and treatment, then save the report.</li></ol></div></div></section>
+<section id="library" hidden><h1>Disease library</h1><input id="find" type="search" placeholder="Search crop or disease"><div id="cards"></div></section>
+<dialog id="detail"><form method="dialog"><button>Close</button></form><div id="dbody"></div></dialog>
+<section id="scan" hidden><h1>Diagnose a leaf</h1><p>Upload, capture or pick a sample.</p>
 <div class="grid"><div class="card"><label class="drop" id="drop">Drop a leaf photo, or browse<input type="file" id="file" accept="image/jpeg,image/png"></label>
 <button id="cam">Use camera</button><video id="video" autoplay playsinline hidden></video><button id="shot" hidden>Capture</button><h3>Sample leaves</h3><div id="samples"></div></div>
 <div class="card"><p id="status" role="status">Choose a photo or a sample to start.</p><div id="result" hidden>
@@ -21,4 +25,4 @@
 <section id="history" hidden><h1>Analytics</h1><div id="stats" class="kpis"></div><div class="card"><h3>Detections by class</h3><div id="dist"></div></div>
 <p><a class="btn" href="/api/export">Export CSV</a> <button id="clear">Clear history</button></p><div class="card scroll"><table><tbody id="rows"></tbody></table></div></section>
 <section id="model" hidden><h1>Model performance</h1><div class="card scroll"><pre id="report"></pre></div><img id="matrix" class="card" alt="Confusion matrix"></section>
-</main><script src="app.js?v=3"></script></body></html>
+</main><script src="app.js?v=4"></script></body></html>
