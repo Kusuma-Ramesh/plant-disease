@@ -25,6 +25,10 @@ load_error = ""
 classes = []
 try:
     model = tf.keras.models.load_model(MODELS / "model.keras")
+    # The saved model keeps its random augmentation layers active at inference; make them pass-throughs
+    for layer in model.layers:
+        if type(layer).__name__.startswith("Random"):
+            layer.call = lambda inputs, *args, **kwargs: inputs
     classes = json.loads((MODELS / "classes.json").read_text())
     grad_model = tf.keras.Model(model.inputs, [model.get_layer("top_activation").output, model.output])
 except Exception as e:
